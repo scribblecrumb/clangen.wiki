@@ -1,3 +1,11 @@
+when a timeskip occurs, the event code runs through each cat individually.  The cat then has a chance to trigger various moon events: condition event, death event, new cat event, and misc event.  Once an event is triggered, there is a chance for a second, random cat to also be shoved into the event.  There are a few modifiers to determine which cat this is, such as one that increases the chance for mentor/app pairs to have events together.  It's important to remember that there will not always be a second cat chosen.  
+
+The cat who triggered the event in the first place is called the main cat, or `m_c`.  This is the cat that the event is happening *to*.  This is the cat that always dies in a death event, this is the cat that always gets injured/ill during a condition event, this is the cat that would gain an accessory in a misc event.
+
+The second, random cat is called the random cat, or `r_c`.  This is the cat that is tagging along for the event.  It is possible to also kill them in a death event, but it is not mandatory.  It is possible to injure/sicken them in a condition event, but not mandatory.  There currently is not functionality for them to also gain accessories.
+
+New cats can also join the clan through moon events.  They are referred to with `n_c{index}`.  The specific use of `n_c{index}` is explained within the parameter documentation below.
+
 # Event Format:
 ```
   {
