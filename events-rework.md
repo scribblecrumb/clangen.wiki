@@ -9,7 +9,7 @@
     "weight": 0,
     "event_text": "event text here",
     "new_accessory": [],
-    "cat": {
+    "m_c": {
       "age": [],
       "status": [],
       "relationship_status": [],
@@ -20,7 +20,7 @@
       "backstory": [],
       "dies": false
     },
-    "other_cat": {
+    "r_c": {
       "age": [],
       "status": [],
       "relationship_status": [],
@@ -136,6 +136,7 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 |---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | war           | event can only occur if a war is ongoing                                                                                                                                           |
 | classic       | event only occurs in classic mode                                                                                                                                                  |
+| cruel_season       | event only occurs in cruel_season mode                                                                                                     |
 | murder        | event is a murder                                                                                                                                                                  |
 | murder_reveal | event is a murder reveal                                                                                                                                                           |
 | all_lives     | used for leader deaths, leader loses all lives to this event                                                                                                                       |
@@ -143,7 +144,7 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 | low_lives     | used for leader deaths, event only occurs if leader is already low on lives                                                                                                        |
 | clan_kits     | event only occurs if the clan has living cats, use for events where the kit is not the m_c or r_c, but rather is mentioned in some other manner (i.e. two cats watching kits play) |
 | adoption      | marks the event as a kit adoption                                                                                                                                                  |
-| old_age       | use for death by old age, only allows the event if the cat is sufficiently old                                                                                                     |
+| old_age       | use for death by old age, only allows the event if m_c is sufficiently old                                                                                                     |
 
 ***
 
@@ -161,62 +162,63 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 ##TODO: need to make an accessory tag list
 
 ## cat:dict[str, various]
->Specifies the requirements for the main cat of the event. 
+>Specifies the requirements for the main cat (m_c) of the event. 
 >
->**age:[list]** : a list of ages the cat can be - as events are already separated by rank, this is most useful for specifying things like young elders or old apprentices.
+>**age:[list]** : a list of ages m_c can be - as events are already separated by rank, this is most useful for specifying things like young elders or old apprentices.
 >
->**status:[list]** : a list of statuses a cat can be - as events are already separated by rank, this is most useful for specifying things like warriors vs. deputies or med cats vs. med cat apprentices.
+>**status:[list]** : a list of statuses m_c can be - as events are already separated by rank, this is most useful for specifying things like warriors vs. deputies or med cats vs. med cat apprentices.
 >
->**relationship_status:[list]** : dictates what relationships this cat must have towards the other_cat.  Do not use this section if there is no other_cat in the event.
+>**relationship_status:[list]** : dictates what relationships m_c must have towards r_c.  Do not use this section if there is no r_c in the event.
 
 | string                |                                                                                                                                   |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-| siblings              | cat and other_cat are siblings                                                                                                    |
-| mates                 | cat and other_cat are mates                                                                                                       |
-| parent/child          | cat is the parent of other_cat                                                                                                    |
-| child/parent          | cat is the child of other_cat                                                                                                     |
-| app/mentor            | cat is the apprentice of other_cat                                                                                                |
-| mentor/app            | other_cat is the mentor of cat                                                                                                    |
-| "romantic_{value}"    | Value is an integer between 0 and 100. Every patrol member must have more than {value} romantic-like to all other patrol members. |
-| "platonic_{value}"    | Value is an integer between 0 and 100. Every patrol member must have more than {value} platonic-like to all other patrol members. |
-| "dislike_{value}"     | Value is an integer between 0 and 100. Every patrol member must have more than {value} dislike to all other patrol members.       |
-| "comfortable_{value}" | Value is an integer between 0 and 100. Every patrol member must have more than {value} comfort to all other patrol members.       |
-| "jealousy_{value}"    | Value is an integer between 0 and 100. Every patrol member must have more than {value} jealousy to all other patrol members.      |
-| "trust_{value}"       | Value is an integer between 0 and 100. Every patrol member must have more than {value} trust to all other patrol members.         |
+| siblings              | m_c and r_c are siblings                                                                                                    |
+| can_romance                 | m_c and r_c are eligible to gain romantic-like towards each other                                                                                                      |
+| mates                 | m_c and r_c are mates (you do not need to include "can_romance" if you are including "mates")                                                                                                       |
+| parent/child          | m_c is the parent of r_c                                                                                                     |
+| child/parent          | m_c is the child of r_c                                                                                                     |
+| app/mentor            | m_c is the apprentice of r_c                                                                                                |
+| mentor/app            | r_c is the mentor of m_c                                                                                                     |
+| "romantic_{value}"    | Value is an integer between 0 and 100. m_c must have more than {value} romantic-like to r_c. |
+| "platonic_{value}"    | Value is an integer between 0 and 100. m_c must have more than {value} platonic-like to r_c. |
+| "dislike_{value}"     | Value is an integer between 0 and 100. m_c must have more than {value} dislike to r_c.   |
+| "comfortable_{value}" | Value is an integer between 0 and 100. m_c must have more than {value} comfortable to r_c.    |
+| "jealousy_{value}"    | Value is an integer between 0 and 100. m_c must have more than {value} jealousy to r_c.    |
+| "trust_{value}"       | Value is an integer between 0 and 100. m_c must have more than {value} trust to r_c.     |
 
->**skill[list]** : cat must possess at least one skill from this list
+>**skill[list]** : m_c must possess at least one skill from this list
 >
->**not_skill[list]** : cat cannot possess any of the skills on this list
+>**not_skill[list]** : m_c cannot possess any of the skills on this list
 >This is mostly useful in cases where a cat can have any skill except one or two, in which case you would need to list those few skills here, but would not have to list all the other skills in the skill parameter.  Cats are also capable of having multiple skills, so it can be valuable to specify if a cat with an allowed skill should still be prevented from this event due to possessing a second, un-allowed skill.
 >
->**trait[list]** : cat must possess at least one trait from this list
+>**trait[list]** : m_c must possess at least one trait from this list
 >
->**not_trait[list]** : cat cannot possess any of the traits on this list
+>**not_trait[list]** : m_c cannot possess any of the traits on this list
 >This is mostly useful in cases where a cat can have any trait except one or two, in which case you would need to list those few traits here, but would not have to list all the other traits in the skill parameter.  
 >
->**backstory[list]** : cat must possess a backstory from this list
+>**backstory[list]** : m_c must possess a backstory from this list
 >
->**dies[bool]** : the cat will die due to this event
+>**dies[bool]** : the m_c will die due to this event
 
 ***
 
 ## other_cat:dict[str, various]
->Specifies the requirements for the other cat of the event.  If there is no other_cat in the event, then do not include this parameter. 
+>Specifies the requirements for r_c of the event.  If there is no r_c in the event, then do not include this parameter. 
 >
->**age:[list]** : a list of ages the cat can be - as events are already separated by rank, this is most useful for specifying things like young elders or old apprentices.
+>**age:[list]** : a list of ages r_c can be - as events are already separated by rank, this is most useful for specifying things like young elders or old apprentices.
 >
->**status:[list]** : a list of statuses a cat can be - as events are already separated by rank, this is most useful for specifying things like warriors vs. deputies or med cats vs. med cat apprentices.
+>**status:[list]** : a list of statuses r_c can be - as events are already separated by rank, this is most useful for specifying things like warriors vs. deputies or med cats vs. med cat apprentices.
 >
->**relationship_status:[list]** : dictates what relationships the other_cat must have towards the main cat.  Note that this is not identical to the tag list from the cat block.  If you wish to dictate relationships like "siblings", "mates", ect. then you must do so within the cat blck, not the other_cat block.
+>**relationship_status:[list]** : dictates what relationships the r_c must have towards m_c.  Note that this is not identical to the tag list from the cat block.  If you wish to dictate relationships like "siblings", "mates", ect. then you must do so within the m_c block, not the r_c block.
 
 | string                |                                                                                                                                   |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-| "romantic_{value}"    | Value is an integer between 0 and 100. Every patrol member must have more than {value} romantic-like to all other patrol members. |
-| "platonic_{value}"    | Value is an integer between 0 and 100. Every patrol member must have more than {value} platonic-like to all other patrol members. |
-| "dislike_{value}"     | Value is an integer between 0 and 100. Every patrol member must have more than {value} dislike to all other patrol members.       |
-| "comfortable_{value}" | Value is an integer between 0 and 100. Every patrol member must have more than {value} comfort to all other patrol members.       |
-| "jealousy_{value}"    | Value is an integer between 0 and 100. Every patrol member must have more than {value} jealousy to all other patrol members.      |
-| "trust_{value}"       | Value is an integer between 0 and 100. Every patrol member must have more than {value} trust to all other patrol members.         |
+| "romantic_{value}"    | Value is an integer between 0 and 100. r_c must have more than {value} romantic-like to m_c. |
+| "platonic_{value}"    | Value is an integer between 0 and 100. r_c must have more than {value} platonic-like to m_c. |
+| "dislike_{value}"     | Value is an integer between 0 and 100. r_c must have more than {value} dislike to m_c.   |
+| "comfortable_{value}" | Value is an integer between 0 and 100. r_c must have more than {value} comfortable to m_c.    |
+| "jealousy_{value}"    | Value is an integer between 0 and 100. r_c must have more than {value} jealousy to m_c.    |
+| "trust_{value}"       | Value is an integer between 0 and 100. r_c must have more than {value} trust to r_c.     |
 
 >**skill[list]** : cat must possess at least one skill from this list
 >
