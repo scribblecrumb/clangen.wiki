@@ -218,21 +218,21 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 | "dislike_{value}"     | Value is an integer between 0 and 100. r_c must have more than {value} dislike to m_c.   |
 | "comfortable_{value}" | Value is an integer between 0 and 100. r_c must have more than {value} comfortable to m_c.    |
 | "jealousy_{value}"    | Value is an integer between 0 and 100. r_c must have more than {value} jealousy to m_c.    |
-| "trust_{value}"       | Value is an integer between 0 and 100. r_c must have more than {value} trust to r_c.     |
+| "trust_{value}"       | Value is an integer between 0 and 100. r_c must have more than {value} trust to m_c.     |
 
->**skill[list]** : cat must possess at least one skill from this list
+>**skill[list]** : r_c must possess at least one skill from this list
 >
->**not_skill[list]** : cat cannot possess any of the skills on this list
+>**not_skill[list]** : r_c cannot possess any of the skills on this list
 >This is mostly useful in cases where a cat can have any skill except one or two, in which case you would need to list those few skills here, but would not have to list all the other skills in the skill parameter.  Cats are also capable of having multiple skills, so it can be valuable to specify if a cat with an allowed skill should still be prevented from this event due to possessing a second, un-allowed skill.
 >
->**trait[list]** : cat must possess at least one trait from this list
+>**trait[list]** : r_c must possess at least one trait from this list
 >
->**not_trait[list]** : cat cannot possess any of the traits on this list
+>**not_trait[list]** : r_c cannot possess any of the traits on this list
 >This is mostly useful in cases where a cat can have any trait except one or two, in which case you would need to list those few traits here, but would not have to list all the other traits in the skill parameter.  
 >
->**backstory[list]** : cat must possess a backstory from this list
+>**backstory[list]** : r_c must possess a backstory from this list
 >
->**dies[bool]** : the cat will die due to this event
+>**dies[bool]** : r_c will die due to this event
 
 ***
 
@@ -290,8 +290,8 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 
 | string      |                                   |
 |-------------|-----------------------------------|
-| cat         | main cat is injured               |
-| other_cat   | other cat is injured              |
+| m_c         | main cat is injured               |
+| r_c   | other cat in the event is injured              |
 | n_c:{index} | new cat of given index is injured |
 
 >**injuries: List[str]:** Pool of injures to draw from
@@ -341,16 +341,16 @@ Controls the history-text for scars and death.
 
 | string      |                                   |
 |-------------|-----------------------------------|
-| cat         | main cat's feelings are affected  |
-| other_cat   | other cat's feelings are affected |
+| m_c         | main cat's feelings are affected  |
+| r_c   | other cat's feelings are affected |
 | n_c:{index} | new cat's feelings are affected   |
 
 >**cats_to: List[str] :** The target of the relationship. You can changing how "cats_from" feel about "cats_to"
 
 | string      |                                            |
 |-------------|--------------------------------------------|
-| cat         | feelings toward the main cat are affected  |
-| other_cat   | feelings toward the other_cat are affected |
+| m_c        | feelings toward the main cat are affected  |
+| r_c   | feelings toward the other_cat are affected |
 | n_c:{index} | feelings toward the new cat are affected   |
 
 >**mutual: bool :** Optional. Controls if the relation effect will be applied in both directions. 
