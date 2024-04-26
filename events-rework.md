@@ -154,7 +154,8 @@ lowercase season names + "any"
 | all_lives     | used for leader deaths, leader loses all lives to this event                                                                                                                       |
 | some_lives    | used for leader deaths, leader loses some, but not all, lives in this event                                                                                                        |
 | low_lives     | used for leader deaths, event only occurs if leader is already low on lives                                                                                                        |
-| clan_kits     | event only occurs if the clan has living cats, use for events where the kit is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching kits play) |
+| clan_kits     | event only occurs if the clan has living kits, use for events where the kit is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching kits play) |
+| clan_appss     | event only occurs if the clan has living apps, use for events where the app is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching apps play) |
 | adoption      | marks the event as a kit adoption                                                                                                                                                  |
 | old_age       | use for death by old age, only allows the event if m_c is sufficiently old                                                                                                     |
 | no_body       | use for death events only, this indicates that the dead body is not retrievable and cannot be referenced in grief events                                                                                                     |
