@@ -285,14 +285,19 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 ***
 
 ## injury:list[dict[str, various]]
->Optional. Indicates which cats get injured, and how. In classic mode, there are no conditions, so you can include a "scars" line to scar the cat instead. You can include as many of the following blocks (in a list) as you want. 
+>Optional. Indicates which cats get injured, and how. In classic mode, there are no conditions, so you can include a "scars" line to scar the cat instead. You can include as many of the blocks as you like within the list. 
 >
 >```py
->{
->	 "cats": [],
->	 "injuries": [],
->	 "scars": [],
->}
+>    "injury": [{
+>      "cats": [],
+>      "injuries": [],
+>      "scars": [],
+>      "history:": {
+>        "scar": "",
+>        "reg_death": "",
+>        "lead_death": ""
+>      }
+>    }
 >```
 >
 >Parameter for each:
