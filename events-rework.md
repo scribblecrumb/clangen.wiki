@@ -156,7 +156,7 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 | no_body       | use for death events only, this indicates that the dead body is not retrievable and cannot be referenced in grief events                                                                                                     |
 | murder | use for death events only, m_c is being murdered by r_c                                                                                                     |
 | murder_reveal | used in misc events only, m_c is the murderer who is being revealed to r_c                                                                                                      |
-
+| skill_trait_required | normally there is a small chance to bypass skill and trait requirements, this tag will make that chance nonexistent.                                                                                                      |
 
 ***
 
