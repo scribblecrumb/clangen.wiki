@@ -175,7 +175,7 @@ lowercase season names + "any"
 
 ##TODO: need to make an accessory tag list
 
-## cat:dict[str, various]
+## m_c:dict[str, various]
 >Specifies the requirements for the main cat (m_c) of the event. 
 >
 >**age:[list]** : a list of ages m_c can be. if they can be anything, remove parameter or leave list empty.
