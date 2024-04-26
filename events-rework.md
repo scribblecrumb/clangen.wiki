@@ -80,7 +80,9 @@ New cats can also join the clan through moon events.  They are referred to with 
 >
 the event_id is a unique string used to identify the event. It does not affect event behavior, but it allows us to easily find events.
 
-> An event_id is formatted as following: `biome_type_enemy_seasondescription#`, enemy and season are optional (some events do not have a specific enemy or season), # is a number at the end of the descriptive section starting at 1 and incrementing up as you create new versions of that event. 
+> An event_id is formatted as following: `biome_type_cause_seasondescription#`, 
+>- 'cause' is something of a secondary type indicator.  Perhaps a death event is for death by heat stroke, you could use `heat` for the 'cause' section of the id. Or if a cat is hurt by a certain animal, you can indicate the animal here. If you cannot think of an appropriate 'cause' then you do not have to include one.
+>- if an event happens in more than one season, but not all seasons, then you can use `multi` for the 'season' section of the id
 >- If you are making new_cat or other_clan events, please include if the event is hostile/neutral/welcoming or hostile/neutral/allies in the ID
 >- If the event is under some kind of constraint, like being skill locked or relationship locked, please indicate that in the ID 
 
