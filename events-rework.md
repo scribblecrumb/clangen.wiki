@@ -101,8 +101,8 @@ the event_id is a unique string used to identify the event. It does not affect e
 Example:
 ##TODO: write example
 
-How to make sure your patrol_id is unique:
-> ctrl (or command) + f through the .json file you're writing the event into. As each event_id contains the biome & type within it and we have different jsons for different biomes/patrol types/seasons, if your potential event_id isn't in the json already, your event_id will be unique.
+How to make sure your event_id is unique:
+> ctrl (or command) + f through the .json file you're writing the event into. As each event_id contains the biome & type within it and we have different jsons for different biomes and event types, if your potential event_id isn't in the json already, your event_id will be unique.
 
 >[!WARNING]
 >No NSFW event_ids. No exceptions.
@@ -128,12 +128,14 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 ## camp:list[str]
 >This controls the camp that the event can appear in.  Some camps have very unique locales that can provide inspiration for new events, however, events appropriate for the Tidal Caves may not be appropriate for the Shipwreck, thus we want to specify.
 
-##TODO: insert table listing various camps
+##TODO: insert table listing various camps + any
 
 ***
 
 ## season:list[str]
 >List of seasons in which the event may occur.
+
+lowercase season names + "any"
 
 *** 
 
@@ -176,9 +178,9 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 ## cat:dict[str, various]
 >Specifies the requirements for the main cat (m_c) of the event. 
 >
->**age:[list]** : a list of ages m_c can be - as events are already separated by rank, this is most useful for specifying things like young elders or old apprentices.
+>**age:[list]** : a list of ages m_c can be. if they can be anything, remove parameter or leave list empty.
 >
->**status:[list]** : a list of statuses m_c can be - as events are already separated by rank, this is most useful for specifying things like warriors vs. deputies or med cats vs. med cat apprentices.
+>**status:[list]** : a list of statuses m_c can b. if they can be anything, remove parameter or leave list empty.
 >
 >**relationship_status:[list]** : dictates what relationships m_c must have towards r_c.  Do not use this section if there is no r_c in the event.
 
@@ -198,28 +200,28 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 | "jealousy_{value}"    | Value is an integer between 0 and 100. m_c must have more than {value} jealousy to r_c.    |
 | "trust_{value}"       | Value is an integer between 0 and 100. m_c must have more than {value} trust to r_c.     |
 
->**skill[list]** : m_c must possess at least one skill from this list
+>**skill[list]** : m_c must possess at least one skill from this list. if they can be anything, remove parameter or leave list empty.
 >
->**not_skill[list]** : m_c cannot possess any of the skills on this list
+>**not_skill[list]** : m_c cannot possess any of the skills on this list. 
 >This is mostly useful in cases where a cat can have any skill except one or two, in which case you would need to list those few skills here, but would not have to list all the other skills in the skill parameter.  Cats are also capable of having multiple skills, so it can be valuable to specify if a cat with an allowed skill should still be prevented from this event due to possessing a second, un-allowed skill.
 >
->**trait[list]** : m_c must possess at least one trait from this list
+>**trait[list]** : m_c must possess at least one trait from this list. if they can be anything, remove parameter or leave list empty.
 >
->**not_trait[list]** : m_c cannot possess any of the traits on this list
+>**not_trait[list]** : m_c cannot possess any of the traits on this list. 
 >This is mostly useful in cases where a cat can have any trait except one or two, in which case you would need to list those few traits here, but would not have to list all the other traits in the skill parameter.  
 >
->**backstory[list]** : m_c must possess a backstory from this list
+>**backstory[list]** : m_c must possess a backstory from this list. if they can be anything, remove parameter or leave list empty.
 >
->**dies[bool]** : the m_c will die due to this event
+>**dies[bool]** : the m_c will die due to this event. default is False
 
 ***
 
-## other_cat:dict[str, various]
+## r_c:dict[str, various]
 >Specifies the requirements for r_c of the event.  If there is no r_c in the event, then do not include this parameter. 
 >
->**age:[list]** : a list of ages r_c can be - as events are already separated by rank, this is most useful for specifying things like young elders or old apprentices.
+>**age:[list]** : a list of ages r_c can be. if they can be anything, remove parameter or leave list empty.
 >
->**status:[list]** : a list of statuses r_c can be - as events are already separated by rank, this is most useful for specifying things like warriors vs. deputies or med cats vs. med cat apprentices.
+>**status:[list]** : a list of statuses r_c can be. if they can be anything, remove parameter or leave list empty.
 >
 >**relationship_status:[list]** : dictates what relationships the r_c must have towards m_c.  Note that this is not identical to the tag list from the cat block.  If you wish to dictate relationships like "siblings", "mates", ect. then you must do so within the m_c block, not the r_c block.
 
@@ -232,19 +234,19 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 | "jealousy_{value}"    | Value is an integer between 0 and 100. r_c must have more than {value} jealousy to m_c.    |
 | "trust_{value}"       | Value is an integer between 0 and 100. r_c must have more than {value} trust to m_c.     |
 
->**skill[list]** : r_c must possess at least one skill from this list
+>**skill[list]** : r_c must possess at least one skill from this list. if they can be anything, remove parameter or leave list empty.
 >
 >**not_skill[list]** : r_c cannot possess any of the skills on this list
 >This is mostly useful in cases where a cat can have any skill except one or two, in which case you would need to list those few skills here, but would not have to list all the other skills in the skill parameter.  Cats are also capable of having multiple skills, so it can be valuable to specify if a cat with an allowed skill should still be prevented from this event due to possessing a second, un-allowed skill.
 >
->**trait[list]** : r_c must possess at least one trait from this list
+>**trait[list]** : r_c must possess at least one trait from this list. if they can be anything, remove parameter or leave list empty.
 >
 >**not_trait[list]** : r_c cannot possess any of the traits on this list
 >This is mostly useful in cases where a cat can have any trait except one or two, in which case you would need to list those few traits here, but would not have to list all the other traits in the skill parameter.  
 >
->**backstory[list]** : r_c must possess a backstory from this list
+>**backstory[list]** : r_c must possess a backstory from this list. if they can be anything, remove parameter or leave list empty.
 >
->**dies[bool]** : r_c will die due to this event
+>**dies[bool]** : r_c will die due to this event, default is False
 
 ***
 
@@ -332,9 +334,9 @@ Controls the history-text for scars and death.
 
 | text_type    | "custom history message"                            |
 |--------------|-----------------------------------------------------|
-| "reg_death"  | Death history text for non-leaders. Whole sentence. |
-| "lead_death" | Death history text for leaders. Sentence fragment.  |
-| "scar"       | Scar history. Whole sentence.                       |
+| "reg_death"  | Death history text for non-leaders. Whole sentence.  must include if cat is dead or injured |
+| "lead_death" | Death history text for leaders. Sentence fragment. must include if dead or injured cat could be the leader.  |
+| "scar"       | Scar history. Whole sentence.  must include if cat gets injured                       |
 
 ***
 
@@ -360,6 +362,7 @@ Controls the history-text for scars and death.
 | m_c         | main cat's feelings are affected  |
 | r_c   | other cat's feelings are affected |
 | n_c:{index} | new cat's feelings are affected   |
+| clan | the clan's feelings are affected (experimental, unsupported in old format and not sure if i can make work)   |
 
 >**cats_to: List[str] :** The target of the relationship. You can changing how "cats_from" feel about "cats_to"
 
@@ -368,6 +371,7 @@ Controls the history-text for scars and death.
 | m_c        | feelings toward the main cat are affected  |
 | r_c   | feelings toward the other_cat are affected |
 | n_c:{index} | feelings toward the new cat are affected   |
+| clan | feelings toward the clan are affected (experimental, unsupported in old format and not sure if i can make work)   |
 
 >**mutual: bool :** Optional. Controls if the relation effect will be applied in both directions. 
 
@@ -399,17 +403,17 @@ Controls the history-text for scars and death.
 ## outsider:dict[str, various]
 >Dictates what reputation the clan is required to have with outsiders as well as how that reputation changes due to the event.
 >
->**current_rep:[list[str]]:**  
+>**current_rep:[list[str]]:**  The reputation the Clan must have in order for this event to be possible.
 >
->**changed:int:**
+>**changed:int:**  How the reputation of the Clan changes as a result of this event.
 
 ***
 
 ## other_clan:dict[str, various]
 >Dictates what reputation the clan is required to have with the other clan as well as how that reputation changes due to the event.
 >
->**current_rep:[list[str]]:**  
+>**current_rep:[list[str]]:**  The reputation the Clan must have in order for this event to be possible.
 >
->**changed:int:**
+>**changed:int:**  How the reputation of the Clan changes as a result of this event.
 
 ***
