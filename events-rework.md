@@ -153,7 +153,7 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 | clan_kits     | event only occurs if the clan has living cats, use for events where the kit is not the m_c or r_c, but rather is mentioned in some other manner (i.e. two cats watching kits play) |
 | adoption      | marks the event as a kit adoption                                                                                                                                                  |
 | old_age       | use for death by old age, only allows the event if m_c is sufficiently old                                                                                                     |
-
+| no_body       | use for death events only, this indicates that the dead body is not retrievable and cannot be referenced in grief events                                                                                                     |
 ***
 
 ## weight:int
