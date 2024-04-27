@@ -47,7 +47,7 @@ New cats can also join the clan through moon events.  They are referred to with 
         "cats": [],
         "injuries": [],
         "scars": [],
-      }
+       }
     ],
     "history:": {
       "scar": "",
