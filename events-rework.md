@@ -42,11 +42,12 @@ New cats can also join the clan through moon events.  They are referred to with 
     "new_cat": [
       []
     ],
-    "injury": [{
-      "cats": [],
-      "injuries": [],
-      "scars": [],
-    }
+    "injury": [
+       {
+        "cats": [],
+        "injuries": [],
+        "scars": [],
+      }
     ],
     "history:": {
       "scar": "",
