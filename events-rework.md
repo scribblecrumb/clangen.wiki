@@ -408,7 +408,7 @@ Controls the history-text for scars and death.
 ## outsider:dict[str, various]
 >Dictates what reputation the clan is required to have with outsiders as well as how that reputation changes due to the event.
 >
->**current_rep:[list[str]]:**  The reputation the Clan must have in order for this event to be possible.
+>**current_rep:[list[str]]:**  The reputation the Clan must have in order for this event to be possible. "hostile", "neutral", "welcoming". use "any" if any rep is allowed.
 >
 >**changed:int:**  How the reputation of the Clan changes as a result of this event.
 
@@ -417,7 +417,7 @@ Controls the history-text for scars and death.
 ## other_clan:dict[str, various]
 >Dictates what reputation the clan is required to have with the other clan as well as how that reputation changes due to the event.
 >
->**current_rep:[list[str]]:**  The reputation the Clan must have in order for this event to be possible.
+>**current_rep:[list[str]]:**  The reputation the Clan must have in order for this event to be possible.  "hostile", "neutral", "ally".  Use "any" if any rep is allowed.
 >
 >**changed:int:**  How the reputation of the Clan changes as a result of this event.
 
