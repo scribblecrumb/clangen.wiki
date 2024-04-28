@@ -1,5 +1,5 @@
-# OngoingEvent Disaster Format
-```
+# OngoingEvent Format
+```py
     {
         "event": "",
         "camp": [],
@@ -24,10 +24,47 @@
         "collateral_damage": {}
     },
 ```
+## Parameters
 
-# OngoingEvent Disaster Example
+***
 
-```
+### event:str
+> The name of the event, this should be written exactly how it's meant to appear on screen (correctly capitalized and spaces, not underscores)
+
+***
+
+### camp:list[str]
+> The camps that this event can occur in
+
+***
+
+### season:list[str]
+> The seasons that this event can occur in
+
+***
+
+### tags:list[str]
+> Tags to help control certain behaviors (currently none)
+
+***
+
+### affected_tags:list[str] (NEW)
+> Indicates the tags that must be present in a short event or patrol in order for them to allowed within possible event pools during the OngoingEvent
+
+***
+
+### priority:str
+> Indicates if this event can trigger on it's own or if it depends upon a different OngoingEvent triggering it.
+
+| string    |                                                    |
+|-----------|----------------------------------------------------|
+| primary   | This event can trigger on it's own                 |
+| secondary | This even can only be triggered by a primary event |
+
+
+# OngoingEvent Example
+
+```py
     {
         "event": "Wildfire",
         "camp": [
