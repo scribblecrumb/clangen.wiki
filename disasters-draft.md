@@ -8,6 +8,7 @@
         "priority": "",
         "duration": 0,
         "rarity": "",
+        "chosen_events": [],
         "trigger_events": [],
         "progress_events": {
             "moon1": [],
@@ -60,6 +61,70 @@
 |-----------|----------------------------------------------------|
 | primary   | This event can trigger on it's own                 |
 | secondary | This even can only be triggered by a primary event |
+| both | This even can be triggered by a primary event or it can trigger on it's own |
+
+***
+
+### duration:int
+> The number of moons that this event should last
+
+***
+
+### rarity:str
+> ----CONSIDER CHANGING TO INT WEIGHT SYSTEM
+
+***
+
+### chosen_events:list[str]
+> A list of event strings.  When the event is determined to occur, a moon countdown will begin before the event actually happens to the Clan.  Each moon, there will be a chance for a string to be chosen from this list and displayed as a moon event.  These events are meant to forebode the OngoingEvent (i.e. an omen or prophecy about what will occur)
+
+***
+
+### trigger_events:list[str]
+> A list of event strings.  When the event occurs (ex. a wildfire burns through the forest), a string is chosen from this list to be used as the moon event.
+
+***
+
+### progress_events:dict{list[str]}
+> A dict that holds the event strings for progress events.  Each key holds the event strings for a specific progress trigger.  This trigger can be the moons of the duration, or it could be other triggers within the game.
+
+>**Disaster progress_events**
+> A dict that holds the event strings for each progressive moon of the OngoingEvent.  Each key holds the event strings for that specific moon.  Keys should start at `"moon1"` and increment accordingly.  Keep in mind that the `"moon1"` events will occur on the moon AFTER the `trigger_event` moon.  You should end up with 1 less `progress_event` moon than your event duration, this is because the `trigger_event` is considered the 1st moon (`"moon0"`).
+
+>**War progress_events**
+> A dict that holds the event strings for each clan relation change possibility. `"rel_up"` is event strings for the warring clan relation increasing. `"neutral"` is the event strings for the warring clan relation staying the same.  `"rel_down"` is the event strings for the warring clan relation decreasing.   
+
+***
+
+### conclusion_events:list[str]
+> A list of event strings.  When the event concludes, a string is chosen from this list to be displayed as a moon event.
+
+***
+
+### secondary_event:list[dict{str, various}] NEED TO CHANGE NAME FROM DISASTER TO EVENT FOR GENERAL USE
+> A list of dictionaries holding information for secondary OngoingEvents triggered by this event.
+
+```
+            {
+                "event": "",
+                "triggers_during": "",
+                "chance": 0,
+                "trigger_events": []
+            }
+```
+
+>**event:str:** the name of the event triggered
+>
+>**triggers_during:list[str]:** at what point during the parent OngoingEvent that this event is allowed to begin.  "start", "during", "end"
+>
+>**chance:int:** the chance of this event being triggered, lower numbers increase the chance of triggering
+>
+>**trigger_events:list[str]:** list of event strings for trigger events. When a secondary event is triggered, an event string is chosen from this list to be displayed as a moon event.
+
+***
+
+### collateral_damage:dict CURRENTLY UNUSED AND UNSURE OF BEST USE
+> use to indicate specific changes to the game mechanics as a result of this event 
 
 
 # OngoingEvent Example
