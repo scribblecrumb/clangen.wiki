@@ -2,8 +2,8 @@
 ```py
        "disaster": [
            {
-               "disaster_type": ["wildfire"],
-               "progression": ["chosen_#", "trigger_events", "progress_events", "conclusion_events"],
+               "disaster_type": [""],
+               "progression": ["chosen_#", "trigger", "progress", "conclusion"],
            }
 ```
 ***
