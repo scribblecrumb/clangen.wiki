@@ -164,6 +164,7 @@ lowercase season names + "any"
 | murder | use for death events only, m_c is being murdered by r_c                                                                                                     |
 | murder_reveal | used in misc events only, m_c is the murderer who is being revealed to r_c                                                                                                      |
 | skill_trait_required | normally there is a small chance to bypass skill and trait requirements, this tag will make that chance nonexistent.                                                                                                      |
+| romance | if an event changes romance values, include this tag to ensure the cats are allowed to be romantic.                                                                                                      |
 
 ***
 
