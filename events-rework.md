@@ -71,7 +71,14 @@ New cats can also join the clan through moon events.  They are referred to with 
     "other_clan": {
       "current_rep": [],
       "changed": 0
-    }
+    },
+    "supplies": [
+        {
+            "type": "",
+            "trigger": [],
+            "adjust": []
+        }
+    ]
 
   }
 ```
@@ -423,3 +430,44 @@ Controls the history-text for scars and death.
 >**changed:int:**  How the reputation of the Clan changes as a result of this event.
 
 ***
+
+## supplies:list[dict{str, various}]
+>Dictates how this event changes the various supply pools of the clan.  If changing multiple supply pools, use a block for each pool.
+
+```
+        "supplies": [
+            {
+                "type": "",
+                "trigger": [],
+                "adjust": ""
+            }
+        ]
+```
+
+>**type:str:** indicates the supply being affected
+
+| string                               | effect                                                                 |
+|--------------------------------------|------------------------------------------------------------------|
+| freshkill                            | this event affects the freshkill supply                          |
+| all_herb                             | this event affects the herb supply as a whole                    |
+| any_herb                             | this event will choose a random individual herb supply to affect |
+| insert link to list of possible herb | this event will affect the supply for herb named                 |
+
+>**trigger:list[str]:** indicates when the event can trigger, include all possible trigger times
+
+| string   | effect                                                                                                                   |
+|----------|--------------------------------------------------------------------------------------------------------------------|
+| low      | triggers when indicated supply is low (unable to support at least half of clan)                                    |
+| adequate | triggers when indicated supply is adequate (can support at least half the clan, but is not enough for a full moon) |
+| full     | triggers when indicated supply is full (able to support all of clan for 1 moon, but not multiple moons)            |
+| excess   | triggers when indicated supply is at least twice the needed supply for 1 moon                                      |
+
+>**adjust:list[str]:** indicates how the supply should be adjusted
+
+| string         | effect                                                      |
+|----------------|-------------------------------------------------------------|
+| reduce_eighth  | reduces indicated supply by 1/8th                           |
+| reduce_quarter | reduces indicated supply by 1/4th                           |
+| reduce_half    | reduces indicated supply by 1/2                             |
+| reduce_full    | reduces indicated supply to 0                               |
+| increase_#     | replace # with int, increases indicated supply by given int |
