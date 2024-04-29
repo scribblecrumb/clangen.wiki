@@ -471,3 +471,135 @@ Controls the history-text for scars and death.
 | reduce_half    | reduces indicated supply by 1/2                             |
 | reduce_full    | reduces indicated supply to 0                               |
 | increase_#     | replace # with int, increases indicated supply by given int |
+
+# Examples
+```
+    {
+        "event_id": "gen_injury_clanmate_multiargument1",
+        "biome": [
+            "any"
+        ],
+        "camp": [
+            "any"
+        ],
+        "season": [
+            "any"
+        ],
+        "tags": [],
+        "weight": 20,
+        "event_text": "m_c tried to interject and de-escalate an argument between two Clanmates, but r_c retaliated at the interruption.  m_c limps away, fresh clawmarks scored through {PRONOUN/m_c/poss} pelt.",
+        "m_c": {
+            "age": [
+                "adolescent",
+                "young adult",
+                "adult",
+                "senior adult",
+                "senior"
+            ],
+            "status": [
+                "apprentice",
+                "mediator apprentice",
+                "medicine cat apprentice",
+                "warrior",
+                "mediator",
+                "medicine cat",
+                "elder"
+            ],
+            "relationship_status": [],
+            "skill": [
+                "MEDIATOR,1"
+            ],
+            "trait": [
+                "altruistic",
+                "calm",
+                "compassionate",
+                "empathetic",
+                "patient",
+                "thoughtful",
+                "wise"
+            ]
+        },
+        "r_c": {
+            "age": [
+                "adolescent",
+                "young adult",
+                "adult",
+                "senior adult",
+                "senior"
+            ],
+            "status": [
+                "apprentice",
+                "mediator apprentice",
+                "medicine cat apprentice",
+                "warrior",
+                "mediator",
+                "medicine cat",
+                "elder"
+            ],
+            "relationship_status": [
+                "dislike_50"
+            ],
+            "trait": [
+                "bloodthirsty",
+                "bold",
+                "childish",
+                "daring",
+                "fierce",
+                "insecure",
+                "righteous",
+                "shameless",
+                "strict",
+                "troublesome",
+                "vengeful"
+            ]
+        },
+        "injury": [
+            {
+                "cats": [
+                    "m_c"
+                ],
+                "injuries": [
+                    "claw-wound"
+                ],
+                "scars": [
+                    "CHEEK"
+                ]
+            }
+        ],
+        "history": {
+            "scar": "m_c was scarred by r_c.",
+            "reg_death": "m_c died from {PRONOUN/m_c/poss} wounds after r_c hurt {PRONOUN/m_c/object} for trying to stop an argument."
+        },
+        "relationships": [
+            {
+                "cats_from": [
+                    "m_c"
+                ],
+                "cats_to": [
+                    "r_c"
+                ],
+                "mutual": true,
+                "values": [
+                    "platonic",
+                    "comfort",
+                    "trust",
+                    "respect"
+                ],
+                "amount": -15
+            },
+            {
+                "cats_from": [
+                    "clan"
+                ],
+                "cats_to": [
+                    "r_c"
+                ],
+                "values": [
+                    "trust",
+                    "respect"
+                ],
+                "amount": -10
+            }
+        ]
+    },
+```
