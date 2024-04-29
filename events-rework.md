@@ -191,9 +191,9 @@ lowercase season names + "any"
 ## m_c:dict[str, various]
 >Specifies the requirements for the main cat (m_c) of the event. 
 >
->**age:[list]** : a list of ages m_c can be. if they can be anything, remove parameter or leave list empty.
+>**age:[list]** : a list of ages m_c can be. if they can be anything, use "any".
 >
->**status:[list]** : a list of statuses m_c can b. if they can be anything, remove parameter or leave list empty.
+>**status:[list]** : a list of statuses m_c can b. if they can be anything, use "any"
 >
 >**relationship_status:[list]** : dictates what relationships m_c must have towards r_c.  Do not use this section if there is no r_c in the event.
 
@@ -213,17 +213,17 @@ lowercase season names + "any"
 | "jealousy_{value}"    | Value is an integer between 0 and 100. m_c must have more than {value} jealousy to r_c.    |
 | "trust_{value}"       | Value is an integer between 0 and 100. m_c must have more than {value} trust to r_c.     |
 
->**skill[list]** : m_c must possess at least one skill from this list. if they can be anything, remove parameter or leave list empty.
+>**skill[list]** : m_c must possess at least one skill from this list. if they can be anything, use "any"
 >
 >**not_skill[list]** : m_c cannot possess any of the skills on this list. 
 >This is mostly useful in cases where a cat can have any skill except one or two, in which case you would need to list those few skills here, but would not have to list all the other skills in the skill parameter.  Cats are also capable of having multiple skills, so it can be valuable to specify if a cat with an allowed skill should still be prevented from this event due to possessing a second, un-allowed skill.
 >
->**trait[list]** : m_c must possess at least one trait from this list. if they can be anything, remove parameter or leave list empty.
+>**trait[list]** : m_c must possess at least one trait from this list. if they can be anything, use "any"
 >
 >**not_trait[list]** : m_c cannot possess any of the traits on this list. 
 >This is mostly useful in cases where a cat can have any trait except one or two, in which case you would need to list those few traits here, but would not have to list all the other traits in the skill parameter.  
 >
->**backstory[list]** : m_c must possess a backstory from this list. if they can be anything, remove parameter or leave list empty.
+>**backstory[list]** : m_c must possess a backstory from this list. if they can be anything, use "any"
 >
 >**dies[bool]** : the m_c will die due to this event. default is False
 
@@ -232,9 +232,9 @@ lowercase season names + "any"
 ## r_c:dict[str, various]
 >Specifies the requirements for r_c of the event.  If there is no r_c in the event, then do not include this parameter. 
 >
->**age:[list]** : a list of ages r_c can be. if they can be anything, remove parameter or leave list empty.
+>**age:[list]** : a list of ages r_c can be. if they can be anything, use "any"
 >
->**status:[list]** : a list of statuses r_c can be. if they can be anything, remove parameter or leave list empty.
+>**status:[list]** : a list of statuses r_c can be. if they can be anything, use "any"
 >
 >**relationship_status:[list]** : dictates what relationships the r_c must have towards m_c.  Note that this is not identical to the tag list from the cat block.  If you wish to dictate relationships like "siblings", "mates", ect. then you must do so within the m_c block, not the r_c block.
 
@@ -252,12 +252,12 @@ lowercase season names + "any"
 >**not_skill[list]** : r_c cannot possess any of the skills on this list
 >This is mostly useful in cases where a cat can have any skill except one or two, in which case you would need to list those few skills here, but would not have to list all the other skills in the skill parameter.  Cats are also capable of having multiple skills, so it can be valuable to specify if a cat with an allowed skill should still be prevented from this event due to possessing a second, un-allowed skill.
 >
->**trait[list]** : r_c must possess at least one trait from this list. if they can be anything, remove parameter or leave list empty.
+>**trait[list]** : r_c must possess at least one trait from this list. if they can be anything, use "any"
 >
 >**not_trait[list]** : r_c cannot possess any of the traits on this list
 >This is mostly useful in cases where a cat can have any trait except one or two, in which case you would need to list those few traits here, but would not have to list all the other traits in the skill parameter.  
 >
->**backstory[list]** : r_c must possess a backstory from this list. if they can be anything, remove parameter or leave list empty.
+>**backstory[list]** : r_c must possess a backstory from this list. if they can be anything, use "any"
 >
 >**dies[bool]** : r_c will die due to this event, default is False
 
