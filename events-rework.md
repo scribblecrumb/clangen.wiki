@@ -49,11 +49,13 @@ New cats can also join the clan through moon events.  They are referred to with 
         "scars": [],
        }
     ],
-    "history:": {
+    "history:": [
+      {
+      "cats": [],
       "scar": "",
       "reg_death": "",
       "lead_death": ""
-    },
+      }
     ],
     "relationships": [
       {
@@ -337,12 +339,18 @@ lowercase season names + "any"
 >[Scar List](https://github.com/ClanGenOfficial/clangen/wiki/%5BWriting%5D-%E2%80%90-Basic#scars)
 
 ### history_text: Dict[str, str]:
-Controls the history-text for scars and death. 
+>Controls the history-text for scars and death. You must include a list of cats for whom the history will be assigned (i.e. "m_c", "r_c").
+>[History Writing Guidelines](https://github.com/ClanGenOfficial/clangen/wiki/%5BWriting%5D-%E2%80%90-Basic#writing-histories)
 >
->Format:
+>Block:
 >
 >```
->{text_type}: "custom history message"
+>      {
+>      "cats": []
+>      "scar": "",
+>      "reg_death": "",
+>      "lead_death": ""
+>      }
 >```
 
 | text_type    | "custom history message"                            |
