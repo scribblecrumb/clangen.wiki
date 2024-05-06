@@ -78,7 +78,7 @@ New cats can also join the clan through moon events.  They are referred to with 
         {
             "type": "",
             "trigger": [],
-            "adjust": []
+            "adjust": ""
         }
     ]
 
@@ -470,7 +470,7 @@ lowercase season names + "any"
 | full     | triggers when indicated supply is full (able to support all of clan for 1 moon, but not multiple moons)            |
 | excess   | triggers when indicated supply is at least twice the needed supply for 1 moon                                      |
 
->**adjust:list[str]:** indicates how the supply should be adjusted
+>**adjust:str:** indicates how the supply should be adjusted
 
 | string         | effect                                                      |
 |----------------|-------------------------------------------------------------|
