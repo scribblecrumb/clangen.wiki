@@ -13,6 +13,7 @@ New cats can also join the clan through moon events.  They are referred to with 
     "biome": [],
     "camp": [],
     "season": [],
+    "sub_type": []
     "tags": [],
     "weight": 0,
     "event_text": "event text here",
@@ -151,13 +152,24 @@ Please have a look at the [full biome differences list](https://github.com/ClanG
 lowercase season names + "any"
 
 *** 
+## sub_type:list[str]
+>List of subtypes for this event. If the event has no subtype, remove parameter.  Possible subtypes:
+
+| sub_type      | use                                                                                                                                   |
+|---------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| war           | marks event as only occurring during war                                                                                              |
+| murder        | marks death event as being a murder (m_c is the victim, r_c is the murderer)                                                                |
+| murder_reveal | marks misc event as being the reveal of a murder                      |
+| accessory     | marks event as giving m_c an accessory                                                                                                |
+| ceremony      | marks event as only occurring if the m_c experienced a ceremony the same moon (i.e. receiving an acc as a present after the ceremony) |
+| old age  | marks event as only occurring if the m_c is old enough to die of old age |
+| adoption      | marks the event as a kit adoption                                                                                                                                                  |
 
 ## tags:list[str]
 >Tags are used for some filtering purposes.
 
 | string        | use                                                                                                                                                                                |
 |---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| war           | event can only occur if a war is ongoing                                                                                                                                           |
 | classic       | event only occurs in classic mode                                                                                                                                                  |
 | cruel_season       | event only occurs in cruel_season mode                                                                                                     |
 | all_lives     | used for leader deaths, leader loses all lives to this event                                                                                                                       |
@@ -165,11 +177,7 @@ lowercase season names + "any"
 | low_lives     | used for leader deaths, event only occurs if leader is already low on lives                                                                                                        |
 | clan_kits     | event only occurs if the clan has living kits, use for events where the kit is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching kits play) |
 | clan_apps     | event only occurs if the clan has living apps, use for events where the app is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching apps play) |
-| adoption      | marks the event as a kit adoption                                                                                                                                                  |
-| old_age       | use for death by old age, only allows the event if m_c is sufficiently old                                                                                                     |
 | no_body       | use for death events only, this indicates that the dead body is not retrievable and cannot be referenced in grief events                                                                                                     |
-| murder | use for death events only, m_c is being murdered by r_c                                                                                                     |
-| murder_reveal | used in misc events only, m_c is the murderer who is being revealed to r_c                                                                                                      |
 | skill_trait_required | normally there is a small chance to bypass skill and trait requirements, this tag will make that chance nonexistent.                                                                                                      |
 | romance | if an event changes romance values, include this tag to ensure the cats are allowed to be romantic.                                                                                                      |
 
