@@ -465,6 +465,7 @@ lowercase season names + "any"
 
 | string   | effect                                                                                                                   |
 |----------|--------------------------------------------------------------------------------------------------------------------|
+| always   | triggers regardless of current supply amount (be careful with this, only use with "freshkill", "all_herb" and "any_herb"                                   |
 | low      | triggers when indicated supply is low (unable to support at least half of clan)                                    |
 | adequate | triggers when indicated supply is adequate (can support at least half the clan, but is not enough for a full moon) |
 | full     | triggers when indicated supply is full (able to support all of clan for 1 moon, but not multiple moons)            |
