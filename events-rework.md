@@ -160,8 +160,6 @@ lowercase season names + "any"
 | war           | event can only occur if a war is ongoing                                                                                                                                           |
 | classic       | event only occurs in classic mode                                                                                                                                                  |
 | cruel_season       | event only occurs in cruel_season mode                                                                                                     |
-| murder        | event is a murder                                                                                                                                                                  |
-| murder_reveal | event is a murder reveal                                                                                                                                                           |
 | all_lives     | used for leader deaths, leader loses all lives to this event                                                                                                                       |
 | some_lives    | used for leader deaths, leader loses some, but not all, lives in this event                                                                                                        |
 | low_lives     | used for leader deaths, event only occurs if leader is already low on lives                                                                                                        |
