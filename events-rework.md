@@ -155,15 +155,32 @@ lowercase season names + "any"
 ## sub_type:list[str]
 >List of subtypes for this event. If the event has no subtype, remove parameter.  Possible subtypes:
 
-| sub_type      | use                                                                                                                                   |
-|---------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| war           | marks event as only occurring during war                                                                                              |
-| murder        | marks death event as being a murder (m_c is the victim, r_c is the murderer)                                                                |
-| murder_reveal | marks misc event as being the reveal of a murder                      |
-| accessory     | marks event as giving m_c an accessory                                                                                                |
-| ceremony      | marks event as only occurring if the m_c experienced a ceremony the same moon (i.e. receiving an acc as a present after the ceremony) |
-| old age  | marks event as only occurring if the m_c is old enough to die of old age |
-| adoption      | marks the event as a kit adoption                                                                                                                                                  |
+| death event subtypes | use                                                                                                               |
+|----------------------|-------------------------------------------------------------------------------------------------------------------|
+| war                  | marks event as only occurring during war                                                                          |
+| murder               | marks event as being a murder (m_c is the victim, r_c is the murderer)                                            |
+| old_age              | marks event as only occurring if the m_c is old enough to die of old age                                          |
+
+
+| injury event subtypes | use                                      |
+|-----------------------|------------------------------------------|
+| war                   | marks event as only occurring during war |
+
+
+| new_cat event subtypes | use                                      |
+|------------------------|------------------------------------------|
+| war                    | marks event as only occurring during war |
+| adoption               | marks event as being an adoption         |
+
+
+| misc event subtypes | use                                                               |
+|---------------------|-------------------------------------------------------------------|
+| war                 | marks event as only occurring during war                          |
+| murder_reveal       | marks event as being the reveal of a murder                       |
+| accessory           | marks event as giving an accessory to m_c                         |
+| ceremony            | marks event as being the gifting of an accessory after a ceremony |
+
+***
 
 ## tags:list[str]
 >Tags are used for some filtering purposes.
