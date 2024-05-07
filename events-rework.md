@@ -165,7 +165,7 @@ lowercase season names + "any"
 | war                  | marks event as only occurring during war                                                                          |
 | murder               | marks event as being a murder (m_c is the victim, r_c is the murderer)                                            |
 | old_age              | marks event as only occurring if the m_c is old enough to die of old age                                          |
-| mass_death           | marks event as a mass death event, up to 10 cats will be selected for death                                       |
+| mass_death           | marks event as a mass death event, 3-11 cats will be selected for death                                       |
 
 | injury event subtypes | use                                      |
 |-----------------------|------------------------------------------|
