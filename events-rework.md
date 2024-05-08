@@ -1,4 +1,4 @@
-when a timeskip occurs, the event code runs through each cat individually.  Each cat has a chance to trigger various moon events: condition event, death event, new cat event, and misc event.  Once an event is triggered, there is a chance for a second, random cat to also be shoved into the event.  There are a few modifiers to determine which cat this is, such as one that increases the chance for mentor/app pairs to have events together.  It's important to remember that there will not always be a second cat chosen.  
+When a timeskip occurs, the event code runs through each cat individually.  Each cat has a chance to trigger various moon events: condition event, death event, new cat event, and misc event.  Once an event is triggered, a second, random cat is also chosen for the event.  There are a few modifiers to determine which cat this is, such as one that increases the chance for mentor/app pairs to have events together.  It's important to remember that you *do not* have to include the second cat in the event.
 
 The cat who triggered the event in the first place is called the main cat, or `m_c`.  This is the cat that the event is happening *to*.  This is the cat that always dies in a death event, this is the cat that always gets injured/ill during a condition event, this is the cat that would gain an accessory in a misc event.
 
@@ -221,10 +221,17 @@ lowercase season names + "any"
 ## m_c:dict[str, various]
 >Specifies the requirements for the main cat (m_c) of the event. 
 >
->**age:[list]** : a list of ages m_c can be. if they can be anything, use "any".
+>**age:[list]** : a list of ages m_c can be. if they can be anything, use "any".  [Possible Ages](https://github.com/ClanGenOfficial/clangen/wiki/%5BWriting%5D-%E2%80%90-Basic#ages)
 >
->**status:[list]** : a list of statuses m_c can b. if they can be anything, use "any"
+>**status:[list]** : a list of statuses m_c can b. if they can be anything, use "any".  [Possible Statuses](https://github.com/ClanGenOfficial/clangen/wiki/%5BWriting%5D-%E2%80%90-Basic#statuses)
+
+>[!TIP]
+> Keep in mind that the status and ages you input can limit each other! For example, if you add "kitten" to `age`, remember that kitten age cats can only ever have the kitten status.  This means that you *could* leave `status` as "any" and be secure in the knowledge that kitten status cats will be the only ones chosen.  
 >
+> Another example could be adding "leader" to `status`.  If you do so, then you don't need to include all the age states possible for a leader in `age`.  Rather, you can leave `age` as "any".
+>
+> However, keep in mind the wide range of ages and statuses we have and how they can overlap with each other.  It's possible to have warriors who graduate early and are still adolescent age.  It's also possible for apps to train longer than usual and become young adults without becoming warriors.  Elders, likewise, can be both young and old cats as it's possible for cats to retire to the elder den at any age.
+
 >**relationship_status:[list]** : dictates what relationships m_c must have towards r_c.  Do not use this section if there is no r_c in the event.
 
 | string                |                                                                                                                                   |
