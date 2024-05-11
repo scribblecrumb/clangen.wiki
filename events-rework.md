@@ -194,14 +194,25 @@ lowercase season names + "any"
 |---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | classic       | event only occurs in classic mode                                                                                                                                                  |
 | cruel_season       | event only occurs in cruel_season mode                                                                                                     |
-| all_lives     | used for leader deaths, leader loses all lives to this event                                                                                                                       |
-| some_lives    | used for leader deaths, leader loses some, but not all, lives in this event                                                                                                        |
-| low_lives     | used for leader deaths, event only occurs if leader is already low on lives                                                                                                        |
 | clan_kits     | event only occurs if the clan has living kits, use for events where the kit is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching kits play) |
 | clan_apps     | event only occurs if the clan has living apps, use for events where the app is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching apps play) |
 | no_body       | use for death events only, this indicates that the dead body is not retrievable and cannot be referenced in grief events                                                                                                     |
 | skill_trait_required | normally there is a small chance to bypass skill and trait requirements, this tag will make that chance nonexistent.                                                                                                      |
 | romance | if an event changes romance values, include this tag to ensure the cats are allowed to be romantic.                                                                                                      |
+
+> **Leader Specific Tags** - since leaders can have 9 lives, it's helpful to have tags that indicate how an event is influenced by those lives.
+
+| leader event tag | use                                                                                                                                        |
+|------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| all_lives        | indicates the death event will take all the remaining lives                                                                                |
+| some_lives       | indicates the death event will take multiple lives, but that it will not take *all* lives. The leader will still be alive after the event. |
+| lives_remain     | indicates that the death event can only occur if the leader has multiple lives left. This leader will still be alive after the event.      |
+| high_lives       | this event will only occur if the leader has 7-9 lives left                                                                                |
+| mid_lives        | this event will only occur if the leader has 4-6 lives left                                                                                |
+| low_lives        | this event will only occur if the leader has 1-3 lives left                                                                                |
+
+>[!TIP]
+>Leader death events that are not tagged with `all_lives` or `some_lives` will take 1 life by default.
 
 ***
 
