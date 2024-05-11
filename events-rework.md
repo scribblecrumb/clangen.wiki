@@ -196,6 +196,7 @@ lowercase season names + "any"
 | cruel_season       | event only occurs in cruel_season mode                                                                                                     |
 | clan_kits     | event only occurs if the clan has living kits, use for events where the kit is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching kits play) |
 | clan_apps     | event only occurs if the clan has living apps, use for events where the app is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching apps play) |
+| clan_newborn  | event only occurs if the clan has living newborns, use for events where the newborn is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching newborns in the nursery) |
 | no_body       | use for death events only, this indicates that the dead body is not retrievable and cannot be referenced in grief events                                                                                                     |
 | skill_trait_required | normally there is a small chance to bypass skill and trait requirements, this tag will make that chance nonexistent.                                                                                                      |
 | romance | if an event changes romance values, include this tag to ensure the cats are allowed to be romantic.                                                                                                      |
