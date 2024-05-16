@@ -4,7 +4,7 @@ The cat who triggered the event in the first place is called the main cat, or `m
 
 The second, random cat is called the random cat, or `r_c`.  This is the cat that is tagging along for the event.  It is possible to also kill them in a death event, but it is not mandatory.  It is possible to injure/sicken them in a condition event, but not mandatory.  There currently is not functionality for them to also gain accessories.
 
-New cats can also join the clan through moon events.  They are referred to with `n_c{index}`.  The specific use of `n_c{index}` is explained within the parameter documentation below.
+New cats can also join the clan through moon events.  They are referred to with `n_c:{index}`.  If you would like to ensure they are referred to by their pre-clan name, rather than any newly attained name, use `n_c_pre:{index}`.  The specific use of `n_c:{index}` is explained within the parameter documentation below.
 
 Some death events are considered "mass death" events (aka "mass extinction").  These events kill 3-11 cats at a time.  Use the abbreviation `multi_cat` in place of a name and for the history block.  The names will replace this abbreviation in a "name1, name2, and name3" format, write your event accordingly.  The `m_c` age and status parameters will also be used to define which cats are allowed to be killed in this event.
 
