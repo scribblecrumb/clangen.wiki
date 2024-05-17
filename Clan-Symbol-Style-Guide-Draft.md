@@ -7,7 +7,7 @@ Key points to remember:
 
 ![image](https://github.com/scribblecrumb/clangen/assets/115410010/401cffd0-1177-4569-9830-4b39563e0f0f)
 
-- Focus on strong shapes and silhouettes.  Keep to straight angles and avoid 3/4 views.  Emphasize distinct characteristics of the concept you are creating a symbol for.
+- Focus on strong shapes, symmetry, and silhouettes.  Keep to straight angles and avoid 3/4 views.  Emphasize distinct characteristics of the concept you are creating a symbol for.
 
 ![image](https://github.com/scribblecrumb/clangen/assets/115410010/2ecb2d65-1767-411e-804d-f04a46a5720c)
 
