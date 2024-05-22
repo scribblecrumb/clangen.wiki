@@ -14,9 +14,9 @@
 > Interactions will have a chance to fail or succeed.  A failure results in the opposite intended effect occurring.  Chance of failure is altered by the comparison between the player Clan temperament and the other Clan temperament.
 
 # Events
-> After choosing an interaction, the interaction options will disappear and be replaced with the event caused by the choice.
->
-> These should be flavored as occurring during the Gathering and should specify as such by mentioning the Gathering within the event. Event failure or success and consequential rel changes are noted in extra text that will be automatically appended to the end of the event.
+After choosing an interaction, the interaction options will disappear and be replaced with the event caused by the choice.
+
+These should be flavored as occurring during the Gathering and should specify as such by mentioning the Gathering within the event. Event failure or success and consequential rel changes are noted in extra text that will be automatically appended to the end of the event.
 
 ## Event Format
 ```py
