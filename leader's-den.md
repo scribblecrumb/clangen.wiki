@@ -14,7 +14,7 @@
 > Interactions will have a chance to fail or succeed.  A failure results in the opposite intended effect occurring.  Chance of failure is altered by the comparison between the player Clan temperament and the other Clan temperament.
 
 # Events
-After choosing an interaction, the interaction options will disappear and be replaced with the event caused by the choice.
+After choosing an interaction, the interaction choice will be noted on screen.  Choices can be changed up until timeskip is made.  Upon timeskip, the chosen interaction event displays as a moon event.
 
 These should be flavored as occurring during the Gathering and should specify as such by mentioning the Gathering within the event. Event failure or success and consequential rel changes are noted in extra text that will be automatically appended to the end of the event.
 
