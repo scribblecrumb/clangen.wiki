@@ -1,4 +1,4 @@
-When a timeskip occurs, the event code runs through each cat individually.  Each cat has a chance to trigger various moon events: condition event, death event, new cat event, and misc event.  Once an event is triggered, a second, random cat is also chosen for the event.  There are a few modifiers to determine which cat this is, such as one that increases the chance for mentor/app pairs to have events together.  It's important to remember that you *do not* have to include the second cat in the event.
+When a timeskip occurs, the event code runs through each cat individually.  Each cat has a chance to trigger various moon events: condition event, death event, new cat event, and misc event.  Once an event is triggered, a second, random cat is also chosen for the event.  There are a few modifiers to determine which cat this is, such as one that increases the chance for mentor/app pairs to have events together.  It's important to remember that you *do not* have to include either cat in the event.
 
 The cat who triggered the event in the first place is called the main cat, or `m_c`.  This is the cat that the event is happening *to*.  This is the cat that always dies in a death event, this is the cat that always gets injured/ill during a condition event, this is the cat that would gain an accessory in a misc event.
 
@@ -198,7 +198,15 @@ lowercase season names + "any"
 | clan_newborn  | event only occurs if the clan has living newborns, use for events where the newborn is not the m_c or r_c, but rather is mentioned in some other manner (i.e. m_c and r_c are watching newborns in the nursery) |
 | no_body       | use for death events only, this indicates that the dead body is not retrievable and cannot be referenced in grief events                                                                                                     |
 | skill_trait_required | normally there is a small chance to bypass skill and trait requirements, this tag will make that chance nonexistent.                                                                                                      |
-| romance | if an event changes romance values, include this tag to ensure the cats are allowed to be romantic.                                                                                                      |
+| clan_wide | if the event text does not mention the main or random cat, but is instead an event occurring towards the Clan as a whole, use this tag.                                                                                                     |
+
+> **Tags To Indicate Present Statuses** - Sometimes you may want to indicate in event text that other cats of a certain status as present in addition to m_c and r_c (perhaps m_c and r_c are watching kits play, or discussing the progress of apprentices, or complaining about tending to elders.) These tags can be used to ensure that there are cats of the mentioned status currently living within the Clan, this helps prevent situation where cats are watching nonexistent kits or other such impossibilities. Keep in mind that all of these tags check for the presence of *at least* 2 cats of the indicated status.
+
+| string        | use                                                                                                                                                                                |
+|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| clan:{status}     | event only occurs if the clan has at least 2 cats with the given status (do not include curly brackets in tag, tag should look something like: "clan:newborn") |
+| clan:apps     | event only occurs if the clan has living apps, this includes ALL types of apps (medicine, mediator, and warrior) |
+
 
 > **Leader Specific Tags** - since leaders can have 9 lives, it's helpful to have tags that indicate how an event is influenced by those lives.
 
@@ -241,14 +249,14 @@ lowercase season names + "any"
 >
 > Another example could be adding "leader" to `status`.  If you do so, then you don't need to include all the age states possible for a leader in `age`.  Rather, you can leave `age` as "any".
 >
-> However, keep in mind the wide range of ages and statuses we have and how they can overlap with each other.  It's possible to have warriors who graduate early and are still adolescent age.  It's also possible for apps to train longer than usual and become young adults without becoming warriors.  Elders, likewise, can be both young and old cats as it's possible for cats to retire to the elder den at any age.
+> However, remember the wide range of ages and statuses we have and how they can overlap with each other.  It's possible to have warriors who graduate early and are still adolescent age.  It's also possible for apps to train longer than usual and become young adults without becoming warriors.  Elders, likewise, can be both young and old cats as it's possible for cats to retire to the elder den at any age.
 
 >**relationship_status:[list]** : dictates what relationships m_c must have towards r_c.  Do not use this section if there is no r_c in the event.
 
 | string                |                                                                                                                                   |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------|
 | siblings              | m_c and r_c are siblings                                                                                                    |
-| mates                 | m_c and r_c are mates (you do not need to include "can_romance" if you are including "mates")                                                                                                       |
+| mates                 | m_c and r_c are mates                                                                                                        |
 | parent/child          | m_c is the parent of r_c                                                                                                     |
 | child/parent          | m_c is the child of r_c                                                                                                     |
 | app/mentor            | m_c is the apprentice of r_c                                                                                                |
@@ -336,9 +344,11 @@ lowercase season names + "any"
 | "new_name"                                  | Ensure the cat takes on a clan-like name                                                                                                                                                                                                                                                                                                                             |
 | "old_name"                                  | Ensure the cat keeps their old (maybe loner or kittypet) name. Doesn't work for kittens or litters.                                                                                                                                                                                                                                                                  |
 | "kittypet"                                  | Gives the cat a kitty-pet type backstory. If "meeting" is also included, this tag will make the cat an kittypet outsider                                                                                                                                                                                                                                             |
-| "loner"                                     | Gives the cat a loner type backstory. If "meeting" is also included, this tag will make the cat an loner outsider                                                                                                                                                                                                                                                    |
+| "loner"                                     | Gives the cat a loner type backstory. If "meeting" is also included, this tag will make the cat an loner outsider      
+| "rogue"                                     | Gives the cat a rogue type backstory. If "meeting" is also included, this tag will make the cat an rogue outsider                                                                                                                                                                                                                                                |
 | "clancat"                                   | Gives the cat a former-clancat type backstory. If "meeting" is also included, this tag will make the cat a former Clancat outsider.                                                                                                                                                                                                                                  |
-| "meeting"                                   | Make the cat an outsider (the patrol just met them, but they didn't join). That cat will never take a new clan-like name.                                                                                                                                                                                                                                            |
+| "meeting"                                   | Make the cat an outsider (the patrol just met them, but they didn't join). That cat will never take a new clan-like name.             
+| "exists"                                   | Will attempt to find an existing outsider to utilize instead of creating a new one.  Keep in mind that this ONLY checks if the existing outsider matches indicated status, age, and backstory.  DO NOT use this tag in conjunction with creating litters or assigning parentage.                                                                                                                                                                                                                  |
 | "litter"                                    | Turns a single cat generation into a litter of kittens or newborns. Make sure to have a parent for them!                                                                                                                                                                                                                                                             |
 | "status:{some_status}"                      | Cats will join with this status. Include "medicine cat", "apprentice", "mediator", "kitten", "newborn", "medicine cat apprentice", etc, but not leader or deputy. Default for not-litters is warrior. Be very careful specifying both age and status-  there is no extra check to ensure they make sense together.                                                   |
 | "age:{some_age}"                            | Cats are "newborn", "kitten", "adolescent", "young adult", "adult", "senior adult", "senior". You can also specify "mate" to put them in the same age-category as the first specified mate, or "has_kits" to generate an age between 14 and 120 moons. Be very careful specifying both age and status-  there is no extra check to ensure they make sense together.  |
@@ -385,7 +395,7 @@ lowercase season names + "any"
 >
 >[Scar List](https://github.com/ClanGenOfficial/clangen/wiki/%5BWriting%5D-%E2%80%90-Basic#scars)
 
-### history_text: Dict[str, str]:
+## history_text: Dict[str, str]:
 >Controls the history-text for scars and death. You must include a list of cats for whom the history will be assigned (i.e. "m_c", "r_c").
 >[History Writing Guidelines](https://github.com/ClanGenOfficial/clangen/wiki/%5BWriting%5D-%E2%80%90-Basic#writing-histories)
 >
@@ -528,134 +538,3 @@ lowercase season names + "any"
 | reduce_full    | reduces indicated supply to 0                               |
 | increase_#     | replace # with int, increases indicated supply by given int |
 
-# Examples
-```
-    {
-        "event_id": "gen_injury_clanmate_multiargument1",
-        "biome": [
-            "any"
-        ],
-        "camp": [
-            "any"
-        ],
-        "season": [
-            "any"
-        ],
-        "tags": [],
-        "weight": 20,
-        "event_text": "m_c tried to interject and de-escalate an argument between two Clanmates, but r_c retaliated at the interruption.  m_c limps away, fresh clawmarks scored through {PRONOUN/m_c/poss} pelt.",
-        "m_c": {
-            "age": [
-                "adolescent",
-                "young adult",
-                "adult",
-                "senior adult",
-                "senior"
-            ],
-            "status": [
-                "apprentice",
-                "mediator apprentice",
-                "medicine cat apprentice",
-                "warrior",
-                "mediator",
-                "medicine cat",
-                "elder"
-            ],
-            "relationship_status": [],
-            "skill": [
-                "MEDIATOR,1"
-            ],
-            "trait": [
-                "altruistic",
-                "calm",
-                "compassionate",
-                "empathetic",
-                "patient",
-                "thoughtful",
-                "wise"
-            ]
-        },
-        "r_c": {
-            "age": [
-                "adolescent",
-                "young adult",
-                "adult",
-                "senior adult",
-                "senior"
-            ],
-            "status": [
-                "apprentice",
-                "mediator apprentice",
-                "medicine cat apprentice",
-                "warrior",
-                "mediator",
-                "medicine cat",
-                "elder"
-            ],
-            "relationship_status": [
-                "dislike_50"
-            ],
-            "trait": [
-                "bloodthirsty",
-                "bold",
-                "childish",
-                "daring",
-                "fierce",
-                "insecure",
-                "righteous",
-                "shameless",
-                "strict",
-                "troublesome",
-                "vengeful"
-            ]
-        },
-        "injury": [
-            {
-                "cats": [
-                    "m_c"
-                ],
-                "injuries": [
-                    "claw-wound"
-                ],
-                "scars": [
-                    "CHEEK"
-                ]
-            }
-        ],
-        "history": {
-            "scar": "m_c was scarred by r_c.",
-            "reg_death": "m_c died from {PRONOUN/m_c/poss} wounds after r_c hurt {PRONOUN/m_c/object} for trying to stop an argument."
-        },
-        "relationships": [
-            {
-                "cats_from": [
-                    "m_c"
-                ],
-                "cats_to": [
-                    "r_c"
-                ],
-                "mutual": true,
-                "values": [
-                    "platonic",
-                    "comfort",
-                    "trust",
-                    "respect"
-                ],
-                "amount": -15
-            },
-            {
-                "cats_from": [
-                    "clan"
-                ],
-                "cats_to": [
-                    "r_c"
-                ],
-                "values": [
-                    "trust",
-                    "respect"
-                ],
-                "amount": -10
-            }
-        ]
-    },
-```
