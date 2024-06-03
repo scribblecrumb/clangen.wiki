@@ -257,6 +257,7 @@ lowercase season names + "any"
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------|
 | siblings              | m_c and r_c are siblings                                                                                                    |
 | mates                 | m_c and r_c are mates                                                                                                        |
+| not_mates                 | m_c and r_c are NOT mates                                                                                                        |
 | parent/child          | m_c is the parent of r_c                                                                                                     |
 | child/parent          | m_c is the child of r_c                                                                                                     |
 | app/mentor            | m_c is the apprentice of r_c                                                                                                |
