@@ -163,17 +163,18 @@ lowercase season names + "any"
 | murder               | marks event as being a murder (m_c is the victim, r_c is the murderer)                                            |
 | old_age              | marks event as only occurring if the m_c is old enough to die of old age                                          |
 | mass_death           | marks event as a mass death event, 3-11 cats will be selected for death                                       |
+| romance             | marks event as being between two cats who are allowed romantic relations|
 
 | injury event subtypes | use                                      |
 |-----------------------|------------------------------------------|
 | war                   | marks event as only occurring during war |
-
+| romance             | marks event as being between two cats who are allowed romantic relations|
 
 | new_cat event subtypes | use                                      |
 |------------------------|------------------------------------------|
 | war                    | marks event as only occurring during war |
 | adoption               | marks event as being an adoption         |
-
+| romance             | marks event as being between two cats who are allowed romantic relations|
 
 | misc event subtypes | use                                                               |
 |---------------------|-------------------------------------------------------------------|
@@ -181,6 +182,7 @@ lowercase season names + "any"
 | murder_reveal       | marks event as being the reveal of a murder                       |
 | accessory           | marks event as giving an accessory to m_c                         |
 | ceremony            | marks event as being the gifting of an accessory after a ceremony |
+| romance             | marks event as being between two cats who are allowed romantic relations|
 
 ***
 
@@ -246,7 +248,6 @@ lowercase season names + "any"
 | string                |                                                                                                                                   |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------|
 | siblings              | m_c and r_c are siblings                                                                                                    |
-| can_romance                 | m_c and r_c are eligible to gain romantic-like towards each other                                                                                                      |
 | mates                 | m_c and r_c are mates (you do not need to include "can_romance" if you are including "mates")                                                                                                       |
 | parent/child          | m_c is the parent of r_c                                                                                                     |
 | child/parent          | m_c is the child of r_c                                                                                                     |
@@ -257,6 +258,7 @@ lowercase season names + "any"
 | "dislike_{value}"     | Value is an integer between 0 and 100. m_c must have more than {value} dislike to r_c.   |
 | "comfortable_{value}" | Value is an integer between 0 and 100. m_c must have more than {value} comfortable to r_c.    |
 | "jealousy_{value}"    | Value is an integer between 0 and 100. m_c must have more than {value} jealousy to r_c.    |
+| "admiration_{value}"    | Value is an integer between 0 and 100. m_c must have more than {value} admiration to r_c.    |
 | "trust_{value}"       | Value is an integer between 0 and 100. m_c must have more than {value} trust to r_c.     |
 
 >**skill[list]** : m_c must possess at least one skill from this list. if they can be anything, use "any"
@@ -291,6 +293,7 @@ lowercase season names + "any"
 | "dislike_{value}"     | Value is an integer between 0 and 100. r_c must have more than {value} dislike to m_c.   |
 | "comfortable_{value}" | Value is an integer between 0 and 100. r_c must have more than {value} comfortable to m_c.    |
 | "jealousy_{value}"    | Value is an integer between 0 and 100. r_c must have more than {value} jealousy to m_c.    |
+| "admiration_{value}"    | Value is an integer between 0 and 100. m_c must have more than {value} admiration to r_c.    |
 | "trust_{value}"       | Value is an integer between 0 and 100. r_c must have more than {value} trust to m_c.     |
 
 >**skill[list]** : r_c must possess at least one skill from this list. if they can be anything, remove parameter or leave list empty.
