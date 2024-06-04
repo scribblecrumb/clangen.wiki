@@ -12,8 +12,7 @@ Some death events are considered "mass death" events (aka "mass extinction").  T
 ```
   {
     "event_id": "",
-    "biome": [],
-    "camp": [],
+    "location": [],
     "season": [],
     "sub_type": []
     "tags": [],
@@ -124,8 +123,8 @@ How to make sure your event_id is unique:
 >No NSFW event_ids. No exceptions.
 
 ***
-## biome:list[str]
->This controls the biome the event appears in. 
+## location:list[str]
+>This controls the biome and camp the event appears in. If the event can appear in any location, use "any".  If you would like to event to occur in specific biomes, but do not want to restrict it to certain camps, then add the plain biome names.  If you would like the event to occur in specific camps, you can specify the camps by extending the biome name accordingly: `"biome:{camp1_camp2_camp3}"`.  In practice, this may look like the following examples: `"mountainous:camp1"`, `"beach:camp2_camp4"`, `"plains:camp1_camp2_camp3"`.  
 
 | string        | use                              |
 |---------------|----------------------------------|
@@ -137,16 +136,9 @@ How to make sure your event_id is unique:
 | "desert"      | appears in the desert biome      |
 | "any"         | appears in any biome             |
 
+#TODO: add a table listing various camps
+
 Please have a look at the [full biome differences list](https://github.com/ClanGenOfficial/clangen/wiki/%5BWriting%5D-%E2%80%90-Basic#clangen-biomes) when thinking about writing patrols. 
-
-***
-
-## camp:list[str]
->This controls the camp that the event can appear in.  Some camps have very unique locales that can provide inspiration for new events, however, events appropriate for the Tidal Caves may not be appropriate for the Shipwreck, thus we want to specify.
-
-##TODO: insert table listing various camps + any
-
-***
 
 ## season:list[str]
 >List of seasons in which the event may occur.
